@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CYBERZ</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: #050505;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, #a0002033, transparent 65%);
+  animation: pulse 4s infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes pulse {
+  from { opacity: .3; }
+  to { opacity: 1; }
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+  animation: enter 1s ease;
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: 38px;
+  letter-spacing: 8px;
+  text-shadow: 0 0 20px #ff1744;
+}
+
+.subtitle {
+  color: #888;
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-bottom: 28px;
+}
+
+.photo {
+  width: 100%;
+  display: block;
+  border: 1px solid #ff174455;
+  border-radius: 8px;
+  box-shadow: 0 0 30px #ff174422;
+}
+
+.discord {
+  display: block;
+  margin-top: 25px;
+  padding: 17px;
+  border: 1px solid #ff1744;
+  border-radius: 8px;
+  color: white;
+  background: #ff174411;
+  text-decoration: none;
+  letter-spacing: 4px;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.discord:hover {
+  background: #ff1744;
+  box-shadow: 0 0 25px #ff174477;
+  transform: translateY(-3px);
+}
+
+footer {
+  color: #555;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+  <h1>CYBERZ</h1>
+  <p class="subtitle">DIGITAL WORLD</p>
+
+  <img class="photo" src="cyberz.webp" alt="CYBERZ artwork">
+
+  <a class="discord"
+     href="https://discord.com/users/1153063473073361067"
+     target="_blank"
+     rel="noopener noreferrer">
+    DISCORD
+  </a>
+
+  <footer>© 2026 CYBERZ</footer>
+
+</main>
+</body>
+</html>
