@@ -5,11 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CYBERZ — ALWAYS ACTIVE</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -23,26 +20,24 @@ body {
   overflow: hidden;
 }
 
-/* FULL SCREEN VIDEO */
 .video-bg {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(100%) brightness(35%) contrast(115%);
+  filter: grayscale(100%) brightness(100%) contrast(110%);
   z-index: -2;
 }
 
-/* DARK OVERLAY */
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,.48);
+  background: rgba(0,0,0,.08);
   z-index: -1;
+  pointer-events: none;
 }
 
-/* MAIN CONTENT */
 .container {
   width: 90%;
   max-width: 650px;
@@ -51,7 +46,6 @@ body {
   padding: 30px 0;
 }
 
-/* CYBERZ TITLE */
 .logo {
   display: flex;
   justify-content: center;
@@ -61,10 +55,7 @@ body {
   font-weight: 900;
   letter-spacing: 9px;
   color: #fff;
-  text-shadow:
-    0 0 5px #fff,
-    0 0 15px #aaa,
-    0 0 35px #777;
+  text-shadow: 0 0 5px #fff, 0 0 15px #aaa, 0 0 35px #777;
 }
 
 .cyber {
@@ -78,31 +69,18 @@ body {
 }
 
 @keyframes fromLeft {
-  from {
-    transform: translateX(-120vw);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
+  from { transform: translateX(-120vw); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
 }
 
 @keyframes fromRight {
-  from {
-    transform: translateX(120vw);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
+  from { transform: translateX(120vw); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
 }
 
-/* ALWAYS ACTIVE */
 .subtitle {
   margin-top: 17px;
-  color: #aaa;
+  color: #ccc;
   font-size: 12px;
   letter-spacing: 8px;
   animation: appear 2.5s ease both;
@@ -114,7 +92,6 @@ body {
   to { opacity: 1; }
 }
 
-/* DISCORD BUTTON */
 .discord {
   display: block;
   margin: 45px auto 0;
@@ -123,7 +100,7 @@ body {
   border: 1px solid #aaa;
   border-radius: 5px;
   color: white;
-  background: rgba(0,0,0,.65);
+  background: rgba(0,0,0,.75);
   text-decoration: none;
   letter-spacing: 6px;
   font-size: 13px;
@@ -138,35 +115,26 @@ body {
 }
 
 footer {
-  color: #666;
+  color: #888;
   font-size: 10px;
   letter-spacing: 4px;
   margin-top: 35px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cyber, .z, .subtitle {
-    animation: none;
-  }
+  .cyber, .z, .subtitle { animation: none; }
 }
 </style>
 </head>
-
 <body>
 
-<video class="video-bg"
-       autoplay
-       muted
-       loop
-       playsinline>
-  <source src="cyberz-monochrome-animated.mp4"
-          type="video/mp4">
+<video class="video-bg" autoplay muted loop playsinline>
+  <source src="cyberz-monochrome-animated.mp4" type="video/mp4">
 </video>
 
 <div class="overlay"></div>
 
 <main class="container">
-
   <h1 class="logo">
     <span class="cyber">CYBER</span><span class="z">Z</span>
   </h1>
@@ -181,9 +149,7 @@ footer {
   </a>
 
   <footer>© 2026 CYBERZ</footer>
-
 </main>
 
 </body>
 </html>
-
