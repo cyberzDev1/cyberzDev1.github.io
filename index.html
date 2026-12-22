@@ -4,106 +4,174 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CYBERZ</title>
+<title>CYBERZ — ALWAYS ACTIVE</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
+  background: #000;
+  color: white;
+  font-family: Arial, sans-serif;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 25px;
-  background: #050505;
-  color: white;
-  font-family: Arial, sans-serif;
+  overflow: hidden;
 }
 
-body::before {
-  content: "";
+/* FULL SCREEN VIDEO */
+.video-bg {
   position: fixed;
   inset: 0;
-  background: radial-gradient(circle, #a0002033, transparent 65%);
-  animation: pulse 4s infinite alternate;
-  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) brightness(35%) contrast(115%);
+  z-index: -2;
 }
 
-@keyframes pulse {
-  from { opacity: .3; }
+/* DARK OVERLAY */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.48);
+  z-index: -1;
+}
+
+/* MAIN CONTENT */
+.container {
+  width: 90%;
+  max-width: 650px;
+  text-align: center;
+  position: relative;
+  padding: 30px 0;
+}
+
+/* CYBERZ TITLE */
+.logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-size: clamp(48px, 12vw, 85px);
+  font-weight: 900;
+  letter-spacing: 9px;
+  color: #fff;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 15px #aaa,
+    0 0 35px #777;
+}
+
+.cyber {
+  display: inline-block;
+  animation: fromLeft 1.5s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.z {
+  display: inline-block;
+  animation: fromRight 1.5s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes fromLeft {
+  from {
+    transform: translateX(-120vw);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fromRight {
+  from {
+    transform: translateX(120vw);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ALWAYS ACTIVE */
+.subtitle {
+  margin-top: 17px;
+  color: #aaa;
+  font-size: 12px;
+  letter-spacing: 8px;
+  animation: appear 2.5s ease both;
+  animation-delay: 1s;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
   to { opacity: 1; }
 }
 
-.container {
-  position: relative;
-  width: 100%;
-  max-width: 500px;
-  text-align: center;
-  animation: enter 1s ease;
-}
-
-@keyframes enter {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-h1 {
-  font-size: 38px;
-  letter-spacing: 8px;
-  text-shadow: 0 0 20px #ff1744;
-}
-
-.subtitle {
-  color: #888;
-  letter-spacing: 5px;
-  font-size: 11px;
-  margin-bottom: 28px;
-}
-
-.photo {
-  width: 100%;
-  display: block;
-  border: 1px solid #ff174455;
-  border-radius: 8px;
-  box-shadow: 0 0 30px #ff174422;
-}
-
+/* DISCORD BUTTON */
 .discord {
   display: block;
-  margin-top: 25px;
-  padding: 17px;
-  border: 1px solid #ff1744;
-  border-radius: 8px;
+  margin: 45px auto 0;
+  max-width: 420px;
+  padding: 19px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
   color: white;
-  background: #ff174411;
+  background: rgba(0,0,0,.65);
   text-decoration: none;
-  letter-spacing: 4px;
+  letter-spacing: 6px;
   font-size: 13px;
   transition: .3s;
 }
 
 .discord:hover {
-  background: #ff1744;
-  box-shadow: 0 0 25px #ff174477;
-  transform: translateY(-3px);
+  background: #fff;
+  color: #000;
+  box-shadow: 0 0 30px #aaa;
+  transform: scale(1.03);
 }
 
 footer {
-  color: #555;
+  color: #666;
   font-size: 10px;
-  letter-spacing: 3px;
-  margin-top: 25px;
+  letter-spacing: 4px;
+  margin-top: 35px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cyber, .z, .subtitle {
+    animation: none;
+  }
 }
 </style>
 </head>
 
 <body>
+
+<video class="video-bg"
+       autoplay
+       muted
+       loop
+       playsinline>
+  <source src="cyberz-monochrome-animated.mp4"
+          type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
 <main class="container">
 
-  <h1>CYBERZ</h1>
-  <p class="subtitle">DIGITAL WORLD</p>
+  <h1 class="logo">
+    <span class="cyber">CYBER</span><span class="z">Z</span>
+  </h1>
 
-  <img class="photo" src="cyberz.webp" alt="CYBERZ artwork">
+  <p class="subtitle">ALWAYS ACTIVE</p>
 
   <a class="discord"
      href="https://discord.com/users/1153063473073361067"
@@ -115,5 +183,7 @@ footer {
   <footer>© 2026 CYBERZ</footer>
 
 </main>
+
 </body>
 </html>
+
